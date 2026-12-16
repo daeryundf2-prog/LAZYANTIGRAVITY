@@ -29,6 +29,8 @@ This skill is intentionally compact. The full workflow lives in `references/full
 - Work every unit as if the Final Quality Gate and review did not exist. A blocker they find is an execution miss to record, not the gate doing its job.
 - Before the final message: if it lists in-scope work as "next", do that work now. Stop only on work that needs an input only the user can give, and name that input.
 - Record evidence through the CLI only after cleanup receipts are available.
+- Bind each criterion proof to the worktree fingerprint (`--record`) and run `--check-ledger` before the final verdict; a `stale` proof is re-captured, never re-labeled. See [evidence-binding](references/evidence-binding.md).
+- Final verdicts name their verifier. With no subagent capability write `verifier: self (no subagent capability)` and use deterministic checks only (commands with captured output, file existence, diffs); never present self-assessment as independent review.
 - Delegate via `invoke_subagent` only (see `../references/antigravity-tools.md`).
 - When invoking a subagent, pass a role envelope:
   - `mayFinalizeRun=false`
@@ -106,6 +108,8 @@ Never auto-enable. Inform the user only.
 
 ## References
 
+- [evidence-binding](references/evidence-binding.md) — fingerprint-bound evidence, stale detection, verifier label
+- [failure-class](references/failure-class.md) — `failure_class` none/product/harness notes, signature stop rule, dependent criteria
 - [dual-verify](references/dual-verify.md) — consensus gate incl. the host-subagent transport
 - [swarm-sync](references/swarm-sync.md) — worktree isolation for parallel workers
 - [flaky-guard](references/flaky-guard.md) — flaky test stress-running
