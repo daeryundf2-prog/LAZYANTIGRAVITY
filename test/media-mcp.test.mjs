@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SERVER = join(ROOT, "media-mcp", "dist", "cli.js");
@@ -240,7 +240,7 @@ test("media_frames extracts and restores nothing outside the workspace", () => {
 });
 
 test("processing receipt labels web captures as live and local media as unlabeled", async () => {
-	const { finalizeReceipt, unknownReceipt } = await import(join(ROOT, "media-mcp", "dist", "receipt.js"));
+	const { finalizeReceipt, unknownReceipt } = await import(pathToFileURL(join(ROOT, "media-mcp", "dist", "receipt.js")).href);
 	const base = { args: { url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }, startedAt: new Date().toISOString(), runs: [], source: null };
 	const web = await finalizeReceipt({ ...base, name: "media_youtube" }, { ok: true });
 	assert.equal(web.source_label, "live");
